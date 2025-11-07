@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Guessing Game</title>
+</head>
+<body>
+  <h2>🎯 Guess the Number (1 to 10)</h2>
+  <input type="number" id="userGuess" placeholder="Enter your guess (1-10)">
+  <button onclick="checkGuess()">Check</button>
+  <p id="result"></p>
+
+  <script>
+    const randomNumber = Math.floor(Math.random() * 10) + 1;
+
+    function checkGuess() {
+      const userGuess = Number(document.getElementById("userGuess").value);
+      const result = document.getElementById("result");
+
+      if (userGuess === randomNumber) {
+        result.innerText = "🎉 Correct! You guessed the number!";
+      } else {
+        result.innerText = "❌ Wrong guess! Try again.";
+      }
+    }
+  </script>
+</body>
+</html>
